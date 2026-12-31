@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_trades
+    columns:
+      - name: trade_id
+        tests:
+          - not_null
+          - unique
+      - name: product_id
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BTC-USD', 'ETH-USD', 'SOL-USD', 'XRP-USD', 'DOGE-USD', 'ADA-USD', 'AVAX-USD']
+      - name: price
+        tests:
+          - not_null

@@ -1,0 +1,14 @@
+.env
+*.json
+data/
+checkpoints/
+.venv/
+__pycache__/
+*.pyc
+
+# dbt artifacts
+dbt_crypto/target/
+dbt_crypto/logs/
+dbt_crypto/dbt_packages/
+gcp-key.json
+*.log

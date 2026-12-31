@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select price
+from `project-07361b20-6c8d-4869-804`.`analytics`.`stg_trades`
+where price is null
+
+

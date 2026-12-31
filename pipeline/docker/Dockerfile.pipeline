@@ -1,0 +1,10 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir google-cloud-bigquery dbt-bigquery
+
+COPY loader/ ./loader/
+COPY dbt_crypto/ ./dbt_crypto/
+
+CMD ["sh", "-c", "python loader/load.py && cd dbt_crypto && dbt run && dbt test"]

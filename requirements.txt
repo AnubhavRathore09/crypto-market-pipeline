@@ -1,0 +1,11 @@
+websockets
+confluent-kafka
+pyspark==3.5.1
+google-cloud-storage
+google-cloud-bigquery
+dbt-bigquery
+pytest
+yfinance
+scikit-learn
+google-genai
+plotly

@@ -1,0 +1,8 @@
+streamlit
+plotly
+pandas
+yfinance
+google-cloud-bigquery
+db-dtypes
+scikit-learn
+google-genai
