@@ -81,7 +81,7 @@ TRADING_PAIRS = [
     "AVAX-USD",
 ]
 PERIOD_OPTIONS = [
-    "Live 1m (BigQuery)",
+    "Live",
     "6mo",
     "1y",
     "2y",
@@ -391,7 +391,7 @@ with st.sidebar:
 
 # --- Header ---
 st.title("Crypto Market Dashboard")
-is_live_mode = selected_period == "Live 1m (BigQuery)"
+is_live_mode = selected_period == "Live"
 st.caption(f"🔄 Auto-refresh count: {st.session_state.refresh_count}")
 
 # --- Load Data ---
