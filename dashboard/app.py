@@ -893,7 +893,7 @@ try:
         _latest_ind = _adf[["minute", "RSI", "MACD", "Signal Line"]].tail(5).rename(columns={"minute": "Date"})
 
         def _autoscaled_line_chart(_df_wide, x_col, y_cols, height=300):
-            _long = _df_wide[[x_col] + y_cols].melt(x_col, var_name="Series", value_name="Value").dropna()
+            _long = _df_wide[[x_col] + y_cols].melt(x_col, var_name="Series", value_name="Price (USD)").dropna()
             _chart = (
                 _alt.Chart(_long)
                 .mark_line(strokeWidth=2)
@@ -1000,12 +1000,13 @@ try:
                 )
                 st.altair_chart(_bar, width="stretch")
 
-                st.subheader("Actual vs Predicted")
+                st.subheader("Actual vs Predicted Price (USD)")
+                st.caption(f"Best model: **{_best_model_name}** · **Actual** = real closing price · **Predicted** = model estimate (USD)")
                 _avp_df = pd.DataFrame({
-                    "Index": range(len(_y_test)),
+                    "Test Sample (Day)": range(1, len(_y_test) + 1),
                     "Actual": _y_test,
                     "Predicted": _preds_map[_best_model_name],
-                }).melt("Index", var_name="Series", value_name="Value")
+                }).melt("Test Sample (Day)", var_name="Series", value_name="Price (USD)")
                 _avp_chart = (
                     _alt.Chart(_avp_df)
                     .mark_line(strokeWidth=2)
@@ -1013,7 +1014,7 @@ try:
                         x=_alt.X("Index:Q", title=None),
                         y=_alt.Y("Value:Q", scale=_alt.Scale(zero=False), title=None),
                         color=_alt.Color("Series:N", legend=_alt.Legend(orient="bottom", title=None)),
-                        tooltip=["Index", "Series", _alt.Tooltip("Value:Q", format=",.2f")],
+                        tooltip=["Test Sample (Day)", "Series", _alt.Tooltip("Value:Q", format=",.2f")],
                     )
                     .properties(height=280)
                     .interactive()
