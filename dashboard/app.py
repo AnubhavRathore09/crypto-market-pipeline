@@ -463,10 +463,11 @@ tab_charts, tab_analytics, tab_decision, tab_signals = st.tabs(
 # --- Tab 1: Charts ---
 with tab_charts:
     st.subheader("Candlestick Chart")
+    x_labels = pd.to_datetime(df["minute"]).dt.strftime("%b %d %H:%M")
     fig = go.Figure(
         data=[
             go.Candlestick(
-                x=df["minute"],
+                x=x_labels,
                 open=df["open_price"],
                 high=df["high_price"],
                 low=df["low_price"],
@@ -481,6 +482,11 @@ with tab_charts:
         template="plotly_dark",
         height=450,
         margin=dict(l=20, r=20, t=20, b=20),
+    )
+    fig.update_xaxes(
+        type="category",
+        nticks=10,
+        tickangle=-30,
     )
     st.plotly_chart(fig, width="stretch", config={"scrollZoom": True, "displayModeBar": True})
 
