@@ -59,3 +59,25 @@ def test_load_file_retries_then_quarantines(tmp_path, monkeypatch):
     assert not f.exists()
     assert (tmp_path / "data" / "failed" / "candles" / "bad.parquet").exists()
     assert mock_bq.load_table_from_file.call_count == loader.MAX_RETRIES
+
+
+def test_load_file_ambiguous_timeout_then_conflict_confirms_success(tmp_path):
+    from google.api_core.exceptions import Conflict
+
+    f = tmp_path / "part-timeout.parquet"
+    f.write_bytes(b"parquet")
+
+    existing_job = MagicMock()
+    existing_job.result.return_value = None
+
+    with patch.object(loader, "bq") as mock_bq, patch.object(loader.time, "sleep"):
+        mock_bq.load_table_from_file.side_effect = [
+            TimeoutError("Client timed out waiting for BigQuery response"),
+            Conflict("Job already exists"),
+        ]
+        mock_bq.get_job.return_value = existing_job
+        loader.load_file("candles", str(f))
+
+    assert not f.exists()
+    assert mock_bq.load_table_from_file.call_count == 2
+    mock_bq.get_job.assert_called_once()
