@@ -36,7 +36,6 @@ services:
 
   spark:
     image: apache/spark:3.5.1
-    user: "50000:0"
     working_dir: /app
     command: >
       /opt/spark/bin/spark-submit
