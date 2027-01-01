@@ -40,10 +40,10 @@ trades = (
 candles = (
     trades.groupBy(F.window("event_time", "1 minute"), "product_id")
     .agg(
-        F.min_by("price", "trade_id").alias("open"),
+        F.min_by("price", F.struct("event_time", "trade_id")).alias("open"),
         F.max("price").alias("high"),
         F.min("price").alias("low"),
-        F.max_by("price", "trade_id").alias("close"),
+        F.max_by("price", F.struct("event_time", "trade_id")).alias("close"),
         F.sum("size").alias("volume"),
         F.count("*").alias("trade_count"),
     )

@@ -19,17 +19,17 @@ with DAG(
 
     load_to_bq = BashOperator(
         task_id="load_parquet_to_bigquery",
-        bash_command="cd /opt/airflow/project && python loader/load.py",
+        bash_command="cd /opt/airflow/project && python pipeline/loader/load.py",
     )
 
     dbt_run = BashOperator(
         task_id="dbt_run_models",
-        bash_command="cd /opt/airflow/project/dbt_crypto && dbt run",
+        bash_command="cd /opt/airflow/project/pipeline/dbt_crypto && dbt run",
     )
 
     dbt_test = BashOperator(
         task_id="dbt_test_quality",
-        bash_command="cd /opt/airflow/project/dbt_crypto && dbt test",
+        bash_command="cd /opt/airflow/project/pipeline/dbt_crypto && dbt test",
     )
 
     load_to_bq >> dbt_run >> dbt_test
