@@ -463,7 +463,10 @@ tab_charts, tab_analytics, tab_decision, tab_signals = st.tabs(
 # --- Tab 1: Charts ---
 with tab_charts:
     st.subheader("Candlestick Chart")
-    df_chart = df.sort_values("minute").tail(120)
+    df_sorted = df.sort_values("minute").copy()
+    gaps = pd.to_datetime(df_sorted["minute"]).diff().dt.total_seconds().fillna(0) > 300
+    session_ids = gaps.cumsum()
+    df_chart = df_sorted[session_ids == session_ids.iloc[-1]]
     x_labels = pd.to_datetime(df_chart["minute"]).dt.strftime("%b %d %H:%M")
     fig = go.Figure(
         data=[
