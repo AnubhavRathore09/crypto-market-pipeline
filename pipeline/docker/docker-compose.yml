@@ -14,6 +14,12 @@ services:
       - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
       - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
       - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
 
   producer:
     build:
@@ -23,11 +29,13 @@ services:
     environment:
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
     depends_on:
-      - kafka
+      kafka:
+        condition: service_healthy
     restart: unless-stopped
 
   spark:
     image: apache/spark:3.5.1
+    user: "50000:0"
     working_dir: /app
     command: >
       /opt/spark/bin/spark-submit
@@ -40,7 +48,8 @@ services:
       - pipeline_data:/app/data
       - spark_checkpoints:/app/checkpoints
     depends_on:
-      - kafka
+      kafka:
+        condition: service_healthy
     restart: unless-stopped
 
   airflow:
@@ -63,7 +72,8 @@ services:
       - pipeline_data:/opt/airflow/project/data
       - ../../gcp-key.json:/opt/airflow/gcp-key.json:ro
     depends_on:
-      - kafka
+      kafka:
+        condition: service_healthy
 
 volumes:
   pipeline_data:
