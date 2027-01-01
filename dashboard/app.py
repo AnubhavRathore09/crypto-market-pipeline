@@ -1000,21 +1000,20 @@ try:
                 )
                 st.altair_chart(_bar, width="stretch")
 
-                st.subheader("Actual vs Predicted Price (USD)")
-                st.caption(f"Best model: **{_best_model_name}** · **Actual** = real closing price · **Predicted** = model estimate (USD)")
+                st.subheader("Actual vs Predicted")
                 _avp_df = pd.DataFrame({
-                    "Test Sample": range(1, len(_y_test) + 1),
+                    "Index": range(len(_y_test)),
                     "Actual": _y_test,
                     "Predicted": _preds_map[_best_model_name],
-                }).melt("Test Sample", var_name="Series", value_name="Price (USD)")
+                }).melt("Index", var_name="Series", value_name="Value")
                 _avp_chart = (
                     _alt.Chart(_avp_df)
                     .mark_line(strokeWidth=2)
                     .encode(
-                        x=_alt.X("Test Sample:Q", title="Test Sample (Day)"),
-                        y=_alt.Y("Price (USD):Q", scale=_alt.Scale(zero=False), title="Price (USD)", axis=_alt.Axis(format="$,.2f")),
+                        x=_alt.X("Index:Q", title=None),
+                        y=_alt.Y("Value:Q", scale=_alt.Scale(zero=False), title=None),
                         color=_alt.Color("Series:N", legend=_alt.Legend(orient="bottom", title=None)),
-                        tooltip=["Test Sample", "Series", _alt.Tooltip("Price (USD):Q", format="$,.2f")],
+                        tooltip=["Index", "Series", _alt.Tooltip("Value:Q", format=",.2f")],
                     )
                     .properties(height=280)
                     .interactive()
