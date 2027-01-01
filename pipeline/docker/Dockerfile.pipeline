@@ -1,10 +1,11 @@
-FROM python:3.13-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir google-cloud-bigquery dbt-bigquery
+RUN pip install --no-cache-dir google-cloud-bigquery dbt-bigquery confluent-kafka websocket-client
 
-COPY loader/ ./loader/
-COPY dbt_crypto/ ./dbt_crypto/
+COPY pipeline/producer/ ./pipeline/producer/
+COPY pipeline/loader/ ./pipeline/loader/
+COPY pipeline/dbt_crypto/ ./pipeline/dbt_crypto/
 
-CMD ["sh", "-c", "python loader/load.py && cd dbt_crypto && dbt run && dbt test"]
+CMD ["sh", "-c", "python pipeline/loader/load.py && cd pipeline/dbt_crypto && dbt run && dbt test"]

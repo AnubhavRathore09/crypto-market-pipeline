@@ -1,3 +1,4 @@
+import os
 from pyspark.sql import SparkSession, functions as F
 
 spark = (
@@ -19,7 +20,7 @@ schema = (
 
 raw = (
     spark.readStream.format("kafka")
-    .option("kafka.bootstrap.servers", "localhost:9092")
+    .option("kafka.bootstrap.servers", os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092"))
     .option("subscribe", "trades_raw")
     .option("startingOffsets", "earliest")
     .load()

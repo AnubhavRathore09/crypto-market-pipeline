@@ -1,10 +1,11 @@
+import os
 import asyncio
 import json
 import websockets
 from confluent_kafka import Producer
 from parse import parse
 
-p = Producer({"bootstrap.servers": "localhost:9092"})
+p = Producer({"bootstrap.servers": os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")})
 URL = "wss://ws-feed.exchange.coinbase.com"
 SUB = {
     "type": "subscribe",
