@@ -467,7 +467,7 @@ with tab_charts:
     gaps = pd.to_datetime(df_sorted["minute"]).diff().dt.total_seconds().fillna(0) > 300
     session_ids = gaps.cumsum()
     df_chart = df_sorted[session_ids == session_ids.iloc[-1]]
-    x_labels = pd.to_datetime(df_chart["minute"]).dt.strftime("%b %d %H:%M")
+    x_labels = pd.to_datetime(df_chart["minute"]).dt.strftime("%H:%M")
     fig = go.Figure(
         data=[
             go.Candlestick(
