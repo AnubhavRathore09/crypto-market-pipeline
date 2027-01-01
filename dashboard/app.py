@@ -494,7 +494,7 @@ with tab_charts:
     fig.update_xaxes(
         type="category",
         nticks=10,
-        tickangle=-30,
+        tickangle=0,
     )
     st.plotly_chart(fig, width="stretch", config={"scrollZoom": True, "displayModeBar": True})
 
