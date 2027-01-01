@@ -463,15 +463,16 @@ tab_charts, tab_analytics, tab_decision, tab_signals = st.tabs(
 # --- Tab 1: Charts ---
 with tab_charts:
     st.subheader("Candlestick Chart")
-    x_labels = pd.to_datetime(df["minute"]).dt.strftime("%b %d %H:%M")
+    df_chart = df.sort_values("minute").tail(120)
+    x_labels = pd.to_datetime(df_chart["minute"]).dt.strftime("%b %d %H:%M")
     fig = go.Figure(
         data=[
             go.Candlestick(
                 x=x_labels,
-                open=df["open_price"],
-                high=df["high_price"],
-                low=df["low_price"],
-                close=df["close_price"],
+                open=df_chart["open_price"],
+                high=df_chart["high_price"],
+                low=df_chart["low_price"],
+                close=df_chart["close_price"],
                 name=selected_pair,
             )
         ]
